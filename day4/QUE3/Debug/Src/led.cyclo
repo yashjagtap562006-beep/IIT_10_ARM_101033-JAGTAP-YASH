@@ -1,0 +1,5 @@
+../Src/led.c:11:6:led_init	1
+../Src/led.c:23:6:led_on_all	1
+../Src/led.c:29:6:led_on_al2	1
+../Src/led.c:35:6:led_on_al3	1
+../Src/led.c:39:6:led_off_al3	1
