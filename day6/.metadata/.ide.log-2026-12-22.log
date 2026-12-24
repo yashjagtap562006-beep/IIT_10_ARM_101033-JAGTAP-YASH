@@ -1,0 +1,73 @@
+2026-12-22 09:58:08,366 [INFO] Activator:177 - 
+
+
+2026-12-22 09:58:08,369 [INFO] Activator:178 - !SESSION log4j initialized
+2026-12-22 09:58:23,283 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 
+2026-12-22 09:58:23,657 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2026-12-22 09:58:23,658 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2026-12-22 09:58:23,658 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2026-12-22 10:12:30,012 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-12-22 10:12:30,013 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-12-22 10:12:30,013 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-12-22 10:12:30,013 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-12-22 10:12:30,013 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-12-22 10:12:32,016 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 10:12:35,202 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-12-22 10:22:36,846 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 10:22:38,849 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 10:22:49,158 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-12-22 10:22:49,158 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-12-22 10:22:49,159 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-12-22 10:22:49,159 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-12-22 10:22:49,159 [ERROR] AdobePublisher:162 - Exception while opening the connection: java.net.SocketTimeoutException: Read timed out
+2026-12-22 10:23:35,593 [INFO] Activator:177 - 
+
+
+2026-12-22 10:23:35,595 [INFO] Activator:178 - !SESSION log4j initialized
+2026-12-22 10:23:41,507 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 
+2026-12-22 10:23:44,701 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 10:23:48,132 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-12-22 10:23:50,134 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 10:29:45,991 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-12-22 10:29:47,992 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 10:29:49,997 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 10:35:09,149 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 10:35:11,151 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 10:35:13,153 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 10:35:15,186 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 10:35:17,189 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 10:35:19,192 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 10:39:54,858 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 10:39:56,860 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 10:39:58,864 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 10:58:50,805 [INFO] Activator:177 - 
+
+
+2026-12-22 10:58:50,807 [INFO] Activator:178 - !SESSION log4j initialized
+2026-12-22 10:58:54,778 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 
+2026-12-22 11:02:44,818 [INFO] Activator:177 - 
+
+
+2026-12-22 11:02:44,821 [INFO] Activator:178 - !SESSION log4j initialized
+2026-12-22 11:02:49,122 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 
+2026-12-22 11:37:15,508 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-12-22 11:38:25,811 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 11:38:27,814 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 11:38:29,817 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 11:38:31,863 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 11:38:33,867 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 11:38:35,869 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 11:39:15,153 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-12-22 11:39:17,156 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 11:39:19,160 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 11:39:25,592 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 11:39:30,614 [ERROR] ConfigurationRetriever:142 - IOException on connection: Read timed out
+2026-12-22 11:41:03,786 [ERROR] ConfigurationRetriever:142 - IOException on connection: Connect timed out
+2026-12-22 11:46:17,644 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2026-12-22 11:46:17,645 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2026-12-22 11:46:17,645 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2026-12-22 11:49:14,366 [INFO] Activator:177 - 
+
+
+2026-12-22 11:49:14,370 [INFO] Activator:178 - !SESSION log4j initialized
+2026-12-22 11:49:28,598 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 
