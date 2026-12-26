@@ -1,0 +1,176 @@
+#include "stm32f4xx_hal.h"
+#include <string.h>
+#include <stdint.h>
+
+/* =========================================================================
+ * CHANGE THESE PINS TO MATCH YOUR BOARD'S LEDs:
+ * - STM32F407 Discovery: GPIOD, Green = GPIO_PIN_12, Red = GPIO_PIN_14
+ * - STM32F429 Discovery: GPIOG, Green = GPIO_PIN_13, Red = GPIO_PIN_14
+ * - STM32 Nucleo-64:     GPIOA, Green = GPIO_PIN_5  (Connect external Red LED to PA6)
+ * ========================================================================= */
+#define LED_PORT        GPIOD
+#define GREEN_LED_PIN   GPIO_PIN_12
+#define RED_LED_PIN     GPIO_PIN_14
+
+UART_HandleTypeDef huart2;
+
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+static void MX_USART2_UART_Init(void);
+void UART_Print(const char *msg);
+void UART_ReadLine(char *buffer, uint16_t max_len);
+
+int main(void)
+{
+    HAL_Init();
+    SystemClock_Config();
+    MX_GPIO_Init();
+    MX_USART2_UART_Init();
+
+    char cmd_buffer[50];
+
+    UART_Print("\r\nWelcome to LED Control Program.\r\n");
+    UART_Print("1.Turn On green LED\r\n");
+    UART_Print("2.Turn Off green LED\r\n");
+    UART_Print("3.Turn On red LED\r\n");
+    UART_Print("4.Turn Off red LED\r\n");
+
+    while (1)
+    {
+        UART_Print("\r\nYour command: ");
+
+        /* Read command from PuTTY in polling mode */
+        UART_ReadLine(cmd_buffer, sizeof(cmd_buffer));
+
+        /* Compare received command using strcmp() */
+        if (strcmp(cmd_buffer, "1") == 0 || strcmp(cmd_buffer, "Turn On green LED") == 0)
+        {
+            HAL_GPIO_WritePin(LED_PORT, GREEN_LED_PIN, GPIO_PIN_SET);
+            UART_Print("Green LED ON\r\n");
+        }
+        else if (strcmp(cmd_buffer, "2") == 0 || strcmp(cmd_buffer, "Turn Off green LED") == 0)
+        {
+            HAL_GPIO_WritePin(LED_PORT, GREEN_LED_PIN, GPIO_PIN_RESET);
+            UART_Print("Green LED OFF\r\n");
+        }
+        else if (strcmp(cmd_buffer, "3") == 0 || strcmp(cmd_buffer, "Turn On red LED") == 0)
+        {
+            HAL_GPIO_WritePin(LED_PORT, RED_LED_PIN, GPIO_PIN_SET);
+            UART_Print("Red LED ON\r\n");
+        }
+        else if (strcmp(cmd_buffer, "4") == 0 || strcmp(cmd_buffer, "Turn Off red LED") == 0)
+        {
+            HAL_GPIO_WritePin(LED_PORT, RED_LED_PIN, GPIO_PIN_RESET);
+            UART_Print("Red LED OFF\r\n");
+        }
+        else
+        {
+            UART_Print("Invalid command!\r\n");
+        }
+    }
+}
+
+void UART_Print(const char *msg)
+{
+    HAL_UART_Transmit(&huart2, (uint8_t *)msg, strlen(msg), HAL_MAX_DELAY);
+}
+
+void UART_ReadLine(char *buffer, uint16_t max_len)
+{
+    uint16_t idx = 0;
+    uint8_t rx_char = 0;
+
+    while (idx < (max_len - 1))
+    {
+        /* Polling mode receive */
+        if (HAL_UART_Receive(&huart2, &rx_char, 1, HAL_MAX_DELAY) == HAL_OK)
+        {
+            /* Ignore stray Line Feed (\n) if PuTTY sends \r\n */
+            if (rx_char == '\n' && idx == 0)
+            {
+                continue;
+            }
+
+            /* Echo typed character back to PuTTY */
+            HAL_UART_Transmit(&huart2, &rx_char, 1, HAL_MAX_DELAY);
+
+            /* Stop reading when Enter is pressed */
+            if (rx_char == '\r' || rx_char == '\n')
+            {
+                UART_Print("\r\n");
+                break;
+            }
+            else if (rx_char == '\b' || rx_char == 127)
+            {
+                if (idx > 0) idx--;
+            }
+            else
+            {
+                buffer[idx++] = (char)rx_char;
+            }
+        }
+    }
+    buffer[idx] = '\0';
+}
+
+static void MX_GPIO_Init(void)
+{
+    /* Enable clocks for GPIOA, GPIOD, and GPIOG so any board pin works */
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    __HAL_RCC_GPIOD_CLK_ENABLE();
+    __HAL_RCC_GPIOG_CLK_ENABLE();
+
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+    HAL_GPIO_WritePin(LED_PORT, GREEN_LED_PIN | RED_LED_PIN, GPIO_PIN_RESET);
+
+    GPIO_InitStruct.Pin = GREEN_LED_PIN | RED_LED_PIN;
+    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(LED_PORT, &GPIO_InitStruct);
+}
+
+static void MX_USART2_UART_Init(void)
+{
+    __HAL_RCC_USART2_CLK_ENABLE();
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+    GPIO_InitStruct.Pin = GPIO_PIN_2 | GPIO_PIN_3;
+    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+    GPIO_InitStruct.Alternate = GPIO_AF7_USART2;
+    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+    huart2.Instance = USART2;
+    huart2.Init.BaudRate = 115200;
+    huart2.Init.WordLength = UART_WORDLENGTH_8B;
+    huart2.Init.StopBits = UART_STOPBITS_1;
+    huart2.Init.Parity = UART_PARITY_NONE;
+    huart2.Init.Mode = UART_MODE_TX_RX;
+    huart2.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+    huart2.Init.OverSampling = UART_OVERSAMPLING_16;
+    HAL_UART_Init(&huart2);
+}
+
+void SystemClock_Config(void)
+{
+    RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+    RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+
+    RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
+    RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+    RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+    RCC_OscInitStruct.PLL.PLLState = RCC_PLL_NONE;
+    HAL_RCC_OscConfig(&RCC_OscInitStruct);
+
+    RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK
+
+                                | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+    RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_HSI;
+    RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+    RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
+    RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
+    HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_0);
+}
